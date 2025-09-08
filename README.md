@@ -19,14 +19,13 @@ A FastAPI-based RESTful API for managing users and loans with a SQLite database 
     DB_TYPE=sqlite
     DB_PATH=/path/to/LoanAmortizationAPI/database/greystone.db
 
-3. **Activate Virtual Environemnt (if not already activated)**
-   and then cd to the app home 
+3. **Activate Virtual Environemnt (if not already activated) and then cd to the home path**
    ```
-    cd GreystoneCodingChallenge/app/
+    cd LoanAmortizationAPI/
 
-4. **Run the FastAPI server**
+4. **Run the FastAPI server from home path**
     ```
-    fastapi run main.py
+    fastapi run app/main.py
 
 5. API will then be live at http://0.0.0.0:8000
 
