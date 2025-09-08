@@ -10,4 +10,8 @@ def get_db():
     return db
 
 def get_session():
-    return db.get_session()
+    session = db.get_session()
+    try:
+        yield session
+    finally:
+        db.close_session(session)
