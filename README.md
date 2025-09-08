@@ -13,11 +13,11 @@ A FastAPI-based RESTful API for managing users and loans with a SQLite database 
    source venv/bin/activate  # or `venv\Scripts\activate` on Windows
    pip install -r requirements.txt
 
-2. **Update config file**
-    Open GreystoneCodingChallenge/config.ini and set the full absolute path for database.engine_path. It should point to your SQLite .db file:
+2. **Add and Update .env**
+    Create a .env file in the project home (LoanAmortizationAPI/.env) Open the .env file and add the variables for db_path and db_type. db_type sqllite and db_path should be the absolute path to the db script -- see below
    ```
-    [database]
-    engine_path = sqlite:///D:/__Projects/GreystoneCodingChallenge/database/greystone.db
+    DB_TYPE=sqlite
+    DB_PATH=/path/to/LoanAmortizationAPI/database/greystone.db
 
 3. **Activate Virtual Environemnt (if not already activated)**
    and then cd to the app home 
@@ -25,7 +25,7 @@ A FastAPI-based RESTful API for managing users and loans with a SQLite database 
     cd GreystoneCodingChallenge/app/
 
 4. **Run the FastAPI server**
-    ``` bash
+    ```
     fastapi run main.py
 
 5. API will then be live at http://0.0.0.0:8000
@@ -35,7 +35,7 @@ A FastAPI-based RESTful API for managing users and loans with a SQLite database 
 
 ## Create a User
 
-### POST /user/
+### POST /users/
 
 Create a new user
 
@@ -51,7 +51,7 @@ Create a new user
 
 ## Create a loan
 
-### POST /loan/
+### POST /loans/
 
 create a new loan
 
@@ -65,25 +65,25 @@ create a new loan
 
 ## Get Loan schedule
 
-### GET /loan/{loan_id}/schedule
+### GET /loans/{loan_id}/schedule
 
 Returns full amortization schedule for a loan 
 
 ## Get loan summary for a month
 
-### GET /loan/{loan_id}/summary/{month integer}
+### GET /loans/{loan_id}/summary/{month integer}
 
 Fetch loan summary for a specific month (e.g., 1, 2, 3, ...)
 
 ## Get loan under a user
 
-### GET /user/{username}/loans
+### GET /users/{username}/loans
 
 Returns all loans owned by a user
 
 ## Share loan with another user
 
-### POST /loan/{loan_id}/share
+### POST /loans/{loan_id}/share
 
 share an existing loan with another user
 
