@@ -1,4 +1,4 @@
-# GreystoneCodingChallenge
+# Loan Amortization API
 
 
 A FastAPI-based RESTful API for managing users and loans with a SQLite database backend.
@@ -125,3 +125,6 @@ APIs are organized using **routers**, split by function:
 
 - The architecture follows **RESTful design principles**.
 - Routes, models, schemas, and DB logic are kept **modular and decoupled** for maintainability and clarity.
+
+## TODO:
+- Add testing for apis and db
